@@ -12,6 +12,8 @@ All notable changes to the API and the widget are documented here. The format fo
 - The API returns a read-only share link after sending (`FEEDBACK_SHARE_LINK_MINUTES`, `0` turns it off); the widget shows it on the thank you screen with a copy button, `after_send` receives it as `url`.
 - Launcher position per project: `feedback:project:create|update --position=bottom-left` (or `bottom-right`), returned by `/v1/projects/{key}/config` as `position` and applied by the widget without a change on the website. `position` in `init()` still wins.
 - Close button in marking mode (top right, bottom right on phones), same as Esc.
+- Mail for every new feedback: `FEEDBACK_NOTIFY_MAIL` (comma separated addresses) gets project, message, sender, page and a team link that is valid for 30 days and can complete the entry. Sent through the queue, reply-to is the sender. Default `info@codebar.ch`, empty sends nothing.
+- Postmark mail transport (`MAIL_MAILER=postmark`, `POSTMARK_TOKEN`): new dependencies symfony/postmark-mailer 8.2 and symfony/http-client 8.2.
 
 ### Changed
 
