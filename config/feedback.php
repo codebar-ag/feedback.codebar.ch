@@ -87,6 +87,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Notifications
+    |--------------------------------------------------------------------------
+    |
+    | Addresses (comma separated) that get a mail for every new feedback, with
+    | a team link to its page that is valid for 30 days. Empty sends nothing.
+    | Needs a real mailer (MAIL_MAILER) and a running queue worker.
+    |
+    */
+
+    'notify' => [
+        'mail' => array_values(array_filter(array_map(trim(...), explode(',', is_string($notify = env('FEEDBACK_NOTIFY_MAIL')) ? $notify : '')), static fn (string $address): bool => $address !== '')),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Screenshot limits
     |--------------------------------------------------------------------------
     */
