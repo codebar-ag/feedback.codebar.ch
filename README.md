@@ -343,7 +343,7 @@ Paste the link into a ticket, a chat or an email. The developer opens it, downlo
 
 **Share links for the sender** are returned by the API after sending and shown on the thank you screen with a copy button, so the visitor can attach the report to an email or a support ticket. They are always read-only and valid for `FEEDBACK_SHARE_LINK_MINUTES` (default 7 days, `0` turns them off).
 
-**Notifications.** Set `FEEDBACK_NOTIFY_MAIL` to one or more addresses (comma separated) and every new feedback is mailed to them: project, message, sender, page and an **Open feedback** button. The button is a team link, valid for 30 days, that shows the page above and can mark the feedback as completed; replying to the mail answers the sender. The mail goes through the queue, so it needs a real mailer (`MAIL_MAILER`, `MAIL_FROM_ADDRESS`) and a queue worker (`php artisan queue:work`) unless `QUEUE_CONNECTION=sync`. A notification that fails is reported and never fails the widget's request.
+**Notifications.** Every new feedback is mailed to the addresses in `FEEDBACK_NOTIFY_MAIL` (comma separated, default `info@codebar.ch`; set your own, or leave it empty for no mail): project, message, sender, page and an **Open feedback** button. The button is a team link, valid for 30 days, that shows the page above and can mark the feedback as completed; replying to the mail answers the sender. The mail goes through the queue, so it needs a real mailer (`MAIL_MAILER`, `MAIL_FROM_ADDRESS`) and a queue worker (`php artisan queue:work`) unless `QUEUE_CONNECTION=sync`. A notification that fails is reported and never fails the widget's request.
 
 ```dotenv
 FEEDBACK_NOTIFY_MAIL=team@example.com,support@example.com
@@ -380,7 +380,7 @@ Set in `.env`, see [`config/feedback.php`](config/feedback.php):
 | `FEEDBACK_LIMIT_PER_PROJECT_PER_MINUTE` | `60` | `0` disables the limit |
 | `FEEDBACK_MIN_ELAPSED_MS` | `2000` | Faster submissions are dropped silently |
 | `FEEDBACK_SHARE_LINK_MINUTES` | `10080` | Validity of the share link shown after sending, max. 43200, `0` turns it off |
-| `FEEDBACK_NOTIFY_MAIL` | empty | Addresses (comma separated) that get a mail with a team link for every new feedback, see [Notifications](#feedback-pages-and-share-links) |
+| `FEEDBACK_NOTIFY_MAIL` | `info@codebar.ch` | Addresses (comma separated) that get a mail with a team link for every new feedback, empty turns it off, see [Notifications](#feedback-pages-and-share-links) |
 | `APP_URL` | | Public URL of the API, used for links created with `feedback:link` |
 | `TRUSTED_PROXIES` | | Load balancer or CDN addresses |
 | `CACHE_STORE` | `file` | Use `database` or `redis` with several instances |
